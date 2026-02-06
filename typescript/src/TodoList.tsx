@@ -31,7 +31,7 @@ export function TodoList({ maxItems }: TodoListProps) {
   };
 
   // Should show confirmation with item title before completing
-  const handleComplete = (id: number, itemTitle: string) => {
+  const handleComplete = (id: number) => {
     todoService.completeItem(id);
     refreshItems();
   };
@@ -70,7 +70,7 @@ export function TodoList({ maxItems }: TodoListProps) {
           <li key={item.id} className={item.isCompleted ? 'completed' : ''}>
             <span>{item.title}</span>
             <span>{formatDate(item.createdAt)}</span>
-            <button onClick={() => handleComplete(item.id, item.title)}>Complete</button>
+            <button onClick={() => handleComplete(item.id)}>Complete</button>
             <button onClick={() => handleRemove(item.id)}>Remove</button>
           </li>
         ))}
